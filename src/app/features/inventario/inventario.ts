@@ -341,7 +341,7 @@ export class InventarioComponent implements OnInit {
   }
 
   abrirInsumos() {
-    this.router.navigate(['/insumos-medicos'])
+    this.router.navigate(['/insumos'])
       .catch(err =>
         console.error('Error navegación:', err)
       );

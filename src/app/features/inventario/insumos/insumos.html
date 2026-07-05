@@ -1,0 +1,126 @@
+<div class="container">
+  <div class="header-banner banner--insumos"> <div class="banner-contenido">
+      <div class="header-izq">
+        <div class="header-badge">
+          <mat-icon>vaccines</mat-icon>
+        </div>
+        <div class="banner-textos">
+          <h1 class="titulo">Insumos y Material Médico</h1>
+          <p class="subtitulo">Gestión de jeringas, gasas, instrumental y descartables</p>
+        </div>
+      </div>
+      <div class="banner-chip">
+        <mat-icon>layers</mat-icon>
+        {{ dataSource.data.length }} registros
+      </div>
+    </div>
+  </div>
+
+  <div class="inner">
+    <div class="layout-grid">
+      <div class="form-panel form-panel--insumos">
+        <div class="form-panel__header">
+          <mat-icon>{{ modoEdicion ? 'edit_note' : 'add_box' }}</mat-icon>
+          <h3 class="form-panel__titulo">{{ modoEdicion ? 'Modificar Insumo' : 'Nuevo Insumo' }}</h3>
+        </div>
+
+        <div class="form-panel__body">
+          <form [formGroup]="form" (ngSubmit)="guardar()">
+            <div class="campo-grupo">
+              <div class="campo-label"><mat-icon>qr_code</mat-icon> Código</div>
+              <input class="campo-input" formControlName="codigo" readonly>
+            </div>
+
+            <div class="campo-grupo">
+              <div class="campo-label"><mat-icon>description</mat-icon> Nombre de Insumo</div>
+              <input class="campo-input" formControlName="nombre" placeholder="Ej: Jeringa 5ml con aguja">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>category</mat-icon> Categoría</div>
+                <input class="campo-input" formControlName="categoria" placeholder="Descartables, Agujas...">
+              </div>
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>copyright</mat-icon> Marca</div>
+                <input class="campo-input" formControlName="marca" placeholder="Ej: BD">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>inventory</mat-icon> Stock</div>
+                <input class="campo-input" type="number" min="0" formControlName="stock" placeholder="0">
+              </div>
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>straighten</mat-icon> Unidad</div>
+                <input class="campo-input" formControlName="unidad_medida" placeholder="Caja, Unidad...">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>shopping_cart</mat-icon> P. Compra</div>
+                <input class="campo-input" type="number" min="0" formControlName="precio_compra" placeholder="0.00">
+              </div>
+              <div class="campo-grupo">
+                <div class="campo-label"><mat-icon>attach_money</mat-icon> P. Venta</div>
+                <input class="campo-input" type="number" min="0" formControlName="precio_venta" placeholder="0.00">
+              </div>
+            </div>
+
+            <div class="botones-form">
+              <button class="btn-guardar" type="submit" [disabled]="form.invalid">
+                <mat-icon>{{ modoEdicion ? 'edit' : 'save' }}</mat-icon> {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+              </button>
+              <button class="btn-nuevo" type="button" (click)="nuevoRegistro()">
+                <mat-icon>add</mat-icon> Nuevo
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="tabla-panel">
+        <div class="filter-bar">
+          <div class="filter-bar__campos">
+            <div class="filtro-campo">
+              <div class="filtro-label"><mat-icon>search</mat-icon> Filtrar Insumos</div>
+              <input class="filtro-input" (keyup)="aplicarFiltro($event)" placeholder="Buscar por código o nombre...">
+            </div>
+          </div>
+        </div>
+
+        <mat-card class="tabla-card tabla-card--insumos">
+          <div class="tabla-card__header">
+            <div class="tabla-card__titulo-wrap">
+              <mat-icon>table_rows</mat-icon>
+              <h3 class="tabla-card__titulo">Inventario de Insumos Clínicos</h3>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table mat-table [dataSource]="dataSource" matSort>
+              <ng-container matColumnDef="codigo"><th mat-header-cell *matHeaderCellDef> Código </th><td mat-cell *matCellDef="let e" class="td-codigo"> {{e.codigo}} </td></ng-container>
+              <ng-container matColumnDef="nombre"><th mat-header-cell *matHeaderCellDef> Insumo </th><td mat-cell *matCellDef="let e" class="td-desc"> {{e.nombre}} </td></ng-container>
+              <ng-container matColumnDef="categoria"><th mat-header-cell *matHeaderCellDef> Categoría </th><td mat-cell *matCellDef="let e"> {{e.categoria}} </td></ng-container>
+              <ng-container matColumnDef="stock"><th mat-header-cell *matHeaderCellDef> Stock </th><td mat-cell *matCellDef="let e"><span class="stock-indicador" [class.stock-critico]="e.stock <= 10"> {{e.stock}} </span></td></ng-container>
+              <ng-container matColumnDef="precio_venta"><th mat-header-cell *matHeaderCellDef> P. Venta </th><td mat-cell *matCellDef="let e" class="td-precio"> ${{e.precio_venta}} </td></ng-container>
+              <ng-container matColumnDef="acciones">
+                <th mat-header-cell *matHeaderCellDef class="td-acciones"> Acciones </th>
+                <td mat-cell *matCellDef="let e" class="td-acciones">
+                  <button mat-icon-button class="btn-icono btn-editar" (click)="editar(e)"><mat-icon>edit</mat-icon></button>
+                  <button mat-icon-button class="btn-icono btn-eliminar" (click)="eliminar(e.id)"><mat-icon>delete_forever</mat-icon></button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+          </div>
+          <mat-paginator [pageSize]="10" showFirstLastButtons></mat-paginator>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+ 

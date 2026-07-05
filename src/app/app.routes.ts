@@ -25,29 +25,29 @@ export const routes: Routes = [
         .then(m => m.InventarioComponent)
   },
   {
-    path: 'materiales',
+    path: 'medicamentos',
     loadComponent: () =>
-      import('./features/inventario/materiales/materiales')
-        .then(m => m.Materiales)
+      import('./features/inventario/medicamentos/medicamentos')
+        .then(m => m.Medicamentos)
   },
   {
-    path: 'mano-de-obra',
+    path: 'insumos',
     loadComponent: () =>
-      import('./features/inventario/mano-de-obra/mano-de-obra')
-        .then(m => m.ManoDeObra)
+      import('./features/inventario/insumos/insumos')
+        .then(m => m.Insumos)
   },
   {
-    path: 'equipos',
+    path: 'cuidado-personal',
     loadComponent: () =>
-      import('./features/inventario/equipos/equipos')
-        .then(m => m.Equipos)
+      import('./features/inventario/cuidado-personal/cuidado-personal')
+        .then(m => m.CuidadoPersonal)
   },
-  {
+  /*{
     path: 'materiales/editar/:id',
     loadComponent: () =>
       import('./features/inventario/materiales/materiales')
         .then(m => m.Materiales)
-  },
+  },*/
   {
     path: 'calculo',
     loadComponent: () =>
