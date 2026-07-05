@@ -1,0 +1,81 @@
+.container {
+  height: 90vh;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #F1F5F9;
+  font-family: 'Roboto', sans-serif;
+}
+
+.titulo {
+  font-size:32px;
+  margin-bottom:10px;
+  color: black;
+}
+
+.subtitulo {
+  color: black;
+  max-width:750px;
+  margin-bottom:40px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 35px;
+  max-width: 1200px;
+}
+
+.card {
+  width: 280px;
+  padding: 30px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card mat-icon {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.card h2{
+margin-top:10px;
+font-size:20px;
+}
+
+.card p{
+margin-top:10px;
+color:black;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Colores personalizados */
+.materiales mat-icon { color: #1565c0; }
+.manobra mat-icon { color: #00897b; }
+.equipos mat-icon { color: #ef6c00; }
+
+
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    max-width: 350px;
+  }
+
+  .titulo {
+    font-size: 30px;
+  }
+}

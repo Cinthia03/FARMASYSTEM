@@ -1,0 +1,31 @@
+<div class="login-container">
+  <div class="login-card">
+
+    <div class="logo-section">
+      <span class="logo-icon">🏗️</span>
+      <h2>J KASG S.A</h2>
+      <p>Acceso al sistema corporativo</p>
+    </div>
+
+    <input
+      type="text"
+      placeholder="Usuario"
+      [(ngModel)]="user"
+      class="input"
+    />
+
+    <input
+      type="password"
+      placeholder="Contraseña"
+      [(ngModel)]="password"
+      class="input"
+    />
+
+    <button class="login-btn" (click)="login()">
+      Ingresar
+    </button>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+  </div>
+</div>
