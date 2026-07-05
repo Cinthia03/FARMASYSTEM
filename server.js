@@ -38,39 +38,42 @@ pool.connect()
   .then(() => console.log("✅ Conectado a Supabase"))
   .catch(err => console.error("❌ Error conexión:", err));
 
+  
 // ================================================
 //           LOGIN - USUARIOS
 // ================================================
 app.post('/login', async (req, res) => {
-  const { user, password } = req.body
+  const { usuario, contrasena } = req.body;
   try {
     const result = await pool.query(
-      'SELECT * FROM usuarios WHERE usuario = $1',
-      [user]
-    )
+      `
+      SELECT identificacion, usuario, nombre, rol
+      FROM usuarios
+      WHERE usuario = $1
+        AND contrasena = crypt($2, contrasena)
+      `,
+      [usuario, contrasena]
+    );
     if (result.rows.length === 0) {
       return res.status(401).json({
-        message: 'Usuario no encontrado'
-      })
+        message: 'Usuario o contraseña incorrectos'
+      });
     }
-    const usuario = result.rows[0]
-
-    if (password !== usuario.password) {
-      return res.status(401).json({
-        message: 'Contraseña incorrecta'
-      })
-    }
+    const datosUsuario = result.rows[0];
     return res.status(200).json({
       message: 'Login exitoso',
-      tipo: usuario.rol
-    })
+      usuario: datosUsuario.usuario,
+      nombre: datosUsuario.nombre,
+      rol: datosUsuario.rol
+    });
+
   } catch (error) {
-    console.error('❌ Error Login:', error)
+    console.error('❌ Error Login:', error);
     return res.status(500).json({
       message: 'Error del servidor'
-    })
+    });
   }
-})
+});
 
 
 

@@ -22,16 +22,16 @@ export class InicioComponent {
 
   constructor(private router: Router) {}
 
-  irInventario() {
+  irVentas(): void {
+    this.router.navigate(['/ventas']);
+  }
+ 
+  irInventario(): void {
     this.router.navigate(['/inventario']);
   }
-
-  irCalculo() {
-    this.router.navigate(['/calculo']);
-  }
-
-  irPresupuesto() {
-    this.router.navigate(['/presupuesto']);
+ 
+  irReportes(): void {
+    this.router.navigate(['/reportes']);
   }
 }
 

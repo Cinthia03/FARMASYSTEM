@@ -1,12 +1,12 @@
 :host {
   --color-primario:          #133b4b;
 
-  --color-materiales:        #6d4d12;
-  --color-materiales-suave:  #6d4d122a;
-  --color-mano:              #572a55;
-  --color-mano-suave:        #572a5538;
-  --color-equipos:           #126d59;
-  --color-equipos-suave:     #126d5946;
+  --color-medicamentos:        #1d6f5e;   /* verde-azulado: salud, farmacia */
+  --color-medicamentos-suave:  #1d6f5e2a;
+  --color-insumos:              #4a4a8f;  /* azul-violeta: clínico, instrumental */
+  --color-insumos-suave:        #4a4a8f38;
+  --color-cuidado:              #a44b7a;  /* rosa-vino: cosmética, cuidado personal */
+  --color-cuidado-suave:        #a44b7a46;
 
   --color-bg:                #f1f5f9;
   --color-card:              #ffffff;
@@ -396,17 +396,17 @@
   transform: translateX(4px);
 }
 
-.materiales .card-header    { background: var(--color-materiales); }
-.materiales .stock-bar-fill { background: var(--color-materiales); }
-.materiales .card-footer    { color: var(--color-materiales); background: var(--color-materiales-suave); }
+.medicamentos .card-header    { background: var(--color-medicamentos); }
+.medicamentos .stock-bar-fill { background: var(--color-medicamentos); }
+.medicamentos .card-footer    { color: var(--color-medicamentos); background: var(--color-medicamentos-suave); }
 
-.manobra .card-header    { background: var(--color-mano); }
-.manobra .stock-bar-fill { background: var(--color-mano); }
-.manobra .card-footer    { color: var(--color-mano); background:var(--color-mano-suave); }
+.insumos .card-header    { background: var(--color-insumos); }
+.insumos .stock-bar-fill { background: var(--color-insumos); }
+.insumos .card-footer    { color: var(--color-insumos); background: var(--color-insumos-suave); }
 
-.equipos .card-header    { background: var(--color-equipos); }
-.equipos .stock-bar-fill { background: var(--color-equipos); }
-.equipos .card-footer    { color: var(--color-equipos); background: var(--color-equipos-suave); }
+.cuidado .card-header    { background: var(--color-cuidado); }
+.cuidado .stock-bar-fill { background: var(--color-cuidado); }
+.cuidado .card-footer    { color: var(--color-cuidado); background: var(--color-cuidado-suave); }
 
 /* FILA INFERIOR */
 .bottom-row {
@@ -475,9 +475,9 @@
   margin-top: 5px;
 }
 
-.actividad-dot--m { background: var(--color-materiales); }
-.actividad-dot--n { background: var(--color-mano); }
-.actividad-dot--e { background: var(--color-equipos); }
+.actividad-dot--m { background: var(--color-medicamentos); }
+.actividad-dot--n { background: var(--color-insumos); }
+.actividad-dot--e { background: var(--color-cuidado); }
 
 .actividad-texto { flex: 1; }
 
@@ -556,8 +556,9 @@
   white-space: nowrap;
 }
 
-.alerta-badge--critico { background: #fee2e2; color: #b91c1c; }
-.alerta-badge--bajo    { background: #fff7ed; color: #c2410c; }
+.alerta-badge--critico     { background: #fee2e2; color: #b91c1c; }
+.alerta-badge--bajo        { background: #fff7ed; color: #c2410c; }
+.alerta-badge--vencimiento { background: #ede9fe; color: #6d28d9; }
 
 /* PAGINACION */
 .paginacion-manual {

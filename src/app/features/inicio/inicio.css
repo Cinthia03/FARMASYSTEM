@@ -1,12 +1,12 @@
 :host {
   --navy:    #0d1b2a;
-  --amber-l: #f97316;
+  --amber:   #f97316;   /* antes --amber-l: ya se usaba así en .section-num pero la variable no coincidía */
   --bone:    #f8f8f8;
   --muted:   rgba(245,240,232,0.70);
   --line:    rgba(245,240,232,0.18);
-  --M1:      #60a5fa;
-  --M2:      #c8690a;
-  --M3:      #34d399;
+  --M1:      #f97316;   /* Ventas y Facturación — naranja, transacción / urgencia */
+  --M2:      #38bdf8;   /* Inventario — azul, control y datos */
+  --M3:      #34d399;   /* Clientes y Reportes — verde, salud / crecimiento */
   --boton:   #568846;
 }
 
@@ -228,33 +228,37 @@
 
 
 
-/* BACKGROUNDS POR SECCIÓN  */
-.inventario .section__bg {
-  background-image: url('https://jkasg.com/wp-content/uploads/2025/06/Obra-civil-JKASG-1-e1748888469728.jpeg');
+/* BACKGROUNDS POR SECCIÓN — FarmaSystem */
+
+/* 01 · Ventas y Facturación → punto de venta / atención al cliente */
+.ventas .section__bg {
+  background-image: url('https://images.unsplash.com/photo-1580281657527-47f249e8f4df?auto=format&fit=crop&w=1600&q=80');
 }
-.inventario .section__overlay {
+.ventas .section__overlay {
   background: linear-gradient(105deg, rgba(13,27,42,0.94) 0%, rgba(13,27,42,0.70) 50%, rgba(13,27,42,0.05) 100%);
 }
-.inventario .section-num         { color: var(--M1); }
-.inventario .section-num::before { background: var(--M1); }
+.ventas .section-num         { color: var(--M1); }
+.ventas .section-num::before { background: var(--M1); }
 
-.calculo .section__bg {
-  background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80');
+/* 02 · Control de Inventario → estanterías con stock */
+.inventario .section__bg {
+  background-image: url('https://images.unsplash.com/photo-1642055514517-7b52288890ec?auto=format&fit=crop&w=1600&q=80');
 }
-.calculo .section__overlay {
+.inventario .section__overlay {
   background: linear-gradient(105deg, rgba(13,27,42,0.94) 0%, rgba(13,27,42,0.68) 50%, rgba(13,27,42,0.05) 100%);
 }
-.calculo .section-num         { color: var(--M2); }
-.calculo .section-num::before { background: var(--M2); }
+.inventario .section-num         { color: var(--M2); }
+.inventario .section-num::before { background: var(--M2); }
 
-.presupuesto .section__bg {
-  background-image: url('https://f.hubspotusercontent20.net/hubfs/2283874/gesti%C3%B3n%20de%20presupuestos%20y%20cuadro%20de%20mandos.jpg');
+/* 03 · Clientes y Reportes → atención y gestión farmacéutica */
+.reportes .section__bg {
+  background-image: url('https://images.unsplash.com/photo-1580281657529-557a6abb6387?auto=format&fit=crop&w=1600&q=80');
 }
-.presupuesto .section__overlay {
+.reportes .section__overlay {
   background: linear-gradient(105deg, rgba(13,27,42,0.94) 0%, rgba(13,27,42,0.68) 50%, rgba(13,27,42,0.05) 100%);
 }
-.presupuesto .section-num         { color: var(--M3); }
-.presupuesto .section-num::before { background: var(--M3); }
+.reportes .section-num         { color: var(--M3); }
+.reportes .section-num::before { background: var(--M3); }
 
 
 

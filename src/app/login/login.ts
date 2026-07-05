@@ -27,8 +27,8 @@ import { MatFormFieldModule } from '@angular/material/form-field'
 })
 export class Login {
 
-  user = ''
-  password = ''
+  usuario = ''
+  contrasena = ''
   error = ''
 
   constructor(
@@ -38,8 +38,8 @@ export class Login {
 
   login() {
     this.http.post<any>('http://localhost:3000/Login', {
-      user: this.user,
-      password: this.password
+      usuario: this.usuario,
+      contrasena: this.contrasena
     }).subscribe({
       next: (res) => {
         localStorage.setItem('tipo', res.tipo)

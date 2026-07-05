@@ -5,14 +5,14 @@
     <div class="banner-contenido">
       <div class="header-izq">
         <div class="header-badge">
-          <mat-icon>inventory</mat-icon>
+          <mat-icon>medication</mat-icon>
         </div>
         <div class="banner-textos">
           <h1 class="titulo">Módulo Inventario</h1>
-          <p class="subtitulo">Control integral de recursos de construcción</p>
+          <p class="subtitulo">Control integral de medicamentos e insumos farmacéuticos</p>
         </div>
       </div>
-      
+
       <div class="header-fecha">
         <mat-icon>calendar_today</mat-icon>
         <span>Actualizado: {{ fechaActual | date:'dd MMMM yyyy · HH:mm' }}</span>
@@ -28,7 +28,7 @@
       </div>
       <div>
         <div class="kpi-val">{{ totalRegistros }}</div>
-        <div class="kpi-label">Total de registros</div>
+        <div class="kpi-label">Total de productos</div>
       </div>
     </div>
     <div class="kpi-item">
@@ -51,11 +51,11 @@
     </div>
     <div class="kpi-item">
       <div class="kpi-icon kpi-icon--amber">
-        <mat-icon>update</mat-icon>
+        <mat-icon>event_busy</mat-icon>
       </div>
       <div>
-        <div class="kpi-val">{{ actualizadosHoy }}</div>
-        <div class="kpi-label">Actualizados hoy</div>
+        <div class="kpi-val">{{ itemsPorVencer }}</div>
+        <div class="kpi-label">Por vencer (≤ 30 días)</div>
       </div>
     </div>
   </div>
@@ -63,41 +63,41 @@
   <!-- MÓDULOS -->
   <div class="cards" *ngIf="!cargando">
 
-    <!-- MATERIALES -->
-    <div class="card materiales" (click)="abrirCategoriaMateriales()">
+    <!-- MEDICAMENTOS -->
+    <div class="card medicamentos" (click)="abrirMedicamentos()">
       <div class="card-header">
         <div class="card-header__left">
           <div class="card-header__icono">
-            <mat-icon>inventory</mat-icon>
+            <mat-icon>medication</mat-icon>
           </div>
-          <h2 class="card-header__titulo">Materiales</h2>
+          <h2 class="card-header__titulo">Medicamentos</h2>
         </div>
         <div class="card-header__contador">
-          <span class="card-header__numero">{{ totalMateriales }}</span>
+          <span class="card-header__numero">{{ totalMedicamentos }}</span>
           <span class="card-header__label">registros</span>
         </div>
       </div>
       <div class="card-body">
         <p class="card-body__desc">
-          Administra los insumos de obra, controla stock y precios unitarios.
+          Fármacos con y sin receta: stock, lotes, vencimientos y registro sanitario.
         </p>
         <div>
           <div class="stock-bar-labels">
             <span>Disponibilidad de stock</span>
-            <span>{{ stockMateriales }}%</span>
+            <span>{{ stockMedicamentos }}%</span>
           </div>
           <div class="stock-bar-track">
-            <div class="stock-bar-fill" [style.width]="stockMateriales + '%'"></div>
+            <div class="stock-bar-fill" [style.width]="stockMedicamentos + '%'"></div>
           </div>
         </div>
       </div>
       <div class="card-stats">
         <div class="card-stat">
-          <span class="card-stat__val">$ {{ valorTotalMateriales | number:'1.0-0' }}</span>
+          <span class="card-stat__val">$ {{ valorTotalMedicamentos | number:'1.0-0' }}</span>
           <span class="card-stat__label">Valor total</span>
         </div>
         <div class="card-stat">
-          <span class="card-stat__val">{{ stockBajoMateriales }}</span>
+          <span class="card-stat__val">{{ stockBajoMedicamentos }}</span>
           <span class="card-stat__label">Stock bajo</span>
         </div>
       </div>
@@ -107,42 +107,42 @@
       </div>
     </div>
 
-    <!-- MANO DE OBRA -->
-    <div class="card manobra" (click)="abrirCategoriaManObra()">
+    <!-- INSUMOS MÉDICOS -->
+    <div class="card insumos" (click)="abrirInsumos()">
       <div class="card-header">
         <div class="card-header__left">
           <div class="card-header__icono">
-            <mat-icon>groups</mat-icon>
+            <mat-icon>medical_services</mat-icon>
           </div>
-          <h2 class="card-header__titulo">Mano de Obra</h2>
+          <h2 class="card-header__titulo">Insumos Médicos</h2>
         </div>
         <div class="card-header__contador">
-          <span class="card-header__numero">{{ totalTrabajadores }}</span>
-          <span class="card-header__label">personas</span>
+          <span class="card-header__numero">{{ totalInsumos }}</span>
+          <span class="card-header__label">registros</span>
         </div>
       </div>
       <div class="card-body">
         <p class="card-body__desc">
-          Gestiona el personal, jornadas y tarifas por categoría laboral.
+          Guantes, jeringas, material de curación e instrumental de diagnóstico.
         </p>
         <div>
           <div class="stock-bar-labels">
-            <span>Personal activo</span>
-            <span>{{ porcentajeActivo }}%</span>
+            <span>Disponibilidad de stock</span>
+            <span>{{ stockInsumos }}%</span>
           </div>
           <div class="stock-bar-track">
-            <div class="stock-bar-fill" [style.width]="porcentajeActivo + '%'"></div>
+            <div class="stock-bar-fill" [style.width]="stockInsumos + '%'"></div>
           </div>
         </div>
       </div>
       <div class="card-stats">
         <div class="card-stat">
-          <span class="card-stat__val">$ {{ tarifaPromedio | number:'1.2-2' }}</span>
-          <span class="card-stat__label">Tarifa prom./hr</span>
+          <span class="card-stat__val">$ {{ valorTotalInsumos | number:'1.0-0' }}</span>
+          <span class="card-stat__label">Valor total</span>
         </div>
         <div class="card-stat">
-          <span class="card-stat__val">{{ categoriasMano }}</span>
-          <span class="card-stat__label">Categorías</span>
+          <span class="card-stat__val">{{ stockBajoInsumos }}</span>
+          <span class="card-stat__label">Stock bajo</span>
         </div>
       </div>
       <div class="card-footer">
@@ -151,42 +151,42 @@
       </div>
     </div>
 
-    <!-- EQUIPOS -->
-    <div class="card equipos" (click)="abrirCategoriaEquipos()">
+    <!-- CUIDADO PERSONAL -->
+    <div class="card cuidado" (click)="abrirCuidadoPersonal()">
       <div class="card-header">
         <div class="card-header__left">
           <div class="card-header__icono">
-            <mat-icon>precision_manufacturing</mat-icon>
+            <mat-icon>spa</mat-icon>
           </div>
-          <h2 class="card-header__titulo">Equipos</h2>
+          <h2 class="card-header__titulo">Cuidado Personal</h2>
         </div>
         <div class="card-header__contador">
-          <span class="card-header__numero">{{ totalEquipos }}</span>
-          <span class="card-header__label">equipos</span>
+          <span class="card-header__numero">{{ totalCuidado }}</span>
+          <span class="card-header__label">registros</span>
         </div>
       </div>
       <div class="card-body">
         <p class="card-body__desc">
-          Controla maquinaria, tarifas por hora y disponibilidad en obra.
+          Cosméticos, higiene, cuidado infantil y suplementos de venta libre.
         </p>
         <div>
           <div class="stock-bar-labels">
-            <span>Disponibilidad</span>
-            <span>{{ disponibilidadEquipos }}%</span>
+            <span>Disponibilidad de stock</span>
+            <span>{{ stockCuidado }}%</span>
           </div>
           <div class="stock-bar-track">
-            <div class="stock-bar-fill" [style.width]="disponibilidadEquipos + '%'"></div>
+            <div class="stock-bar-fill" [style.width]="stockCuidado + '%'"></div>
           </div>
         </div>
       </div>
       <div class="card-stats">
         <div class="card-stat">
-          <span class="card-stat__val">$ {{ tarifaEquipos | number:'1.2-2' }}</span>
-          <span class="card-stat__label">Tarifa prom./hr</span>
+          <span class="card-stat__val">$ {{ valorTotalCuidado | number:'1.0-0' }}</span>
+          <span class="card-stat__label">Valor total</span>
         </div>
         <div class="card-stat">
-          <span class="card-stat__val">{{ equiposMantenimiento }}</span>
-          <span class="card-stat__label">En mantenimiento</span>
+          <span class="card-stat__val">{{ stockBajoCuidado }}</span>
+          <span class="card-stat__label">Stock bajo</span>
         </div>
       </div>
       <div class="card-footer">
@@ -220,13 +220,13 @@
           </button>
         </div>
       </div>
-      
+
       <div>
         <div class="actividad-item" *ngFor="let act of obtenerActividadPaginada()">
           <div class="actividad-dot"
-            [class.actividad-dot--m]="act.modulo === 'materiales'"
-            [class.actividad-dot--n]="act.modulo === 'mano'"
-            [class.actividad-dot--e]="act.modulo === 'equipos'"
+            [class.actividad-dot--m]="act.modulo === 'medicamentos'"
+            [class.actividad-dot--n]="act.modulo === 'insumos'"
+            [class.actividad-dot--e]="act.modulo === 'cuidado'"
           ></div>
           <div class="actividad-texto">
             <strong>{{ act.nombre }}</strong>
@@ -237,12 +237,12 @@
       </div>
     </div>
 
-    <!-- Alertas Stock Bajo -->
+    <!-- Alertas de Inventario (stock bajo + vencimientos) -->
     <div class="panel">
       <div class="panel-header alerta-header" style="display: flex; justify-content: space-between; align-items: center;">
         <div style="display: flex; align-items: center; gap: 8px;">
           <mat-icon class="icono-alerta">warning_amber</mat-icon>
-          <h3 class="panel-header__titulo titulo-alerta">Alertas de Stock Bajo</h3>
+          <h3 class="panel-header__titulo titulo-alerta">Alertas de Inventario</h3>
         </div>
         <div class="paginacion-manual" *ngIf="alertasStock.length > itemsPorPaginaAle">
           <button mat-icon-button [disabled]="paginaActualAle === 1" (click)="paginaActualAle = paginaActualAle - 1">
@@ -262,13 +262,15 @@
           </div>
           <div class="alerta-info">
             <strong>{{ alerta.nombre }}</strong>
-            <span>{{ alerta.modulo }} · Stock actual: {{ alerta.stock }}</span>
+            <span *ngIf="alerta.tipo === 'stock'">{{ alerta.modulo }} · Stock actual: {{ alerta.detalle }}</span>
+            <span *ngIf="alerta.tipo === 'vencimiento'">{{ alerta.modulo }} · Vence: {{ alerta.detalle }}</span>
           </div>
           <span class="alerta-badge"
             [class.alerta-badge--critico]="alerta.nivel === 'critico'"
             [class.alerta-badge--bajo]="alerta.nivel === 'bajo'"
+            [class.alerta-badge--vencimiento]="alerta.nivel === 'vencimiento'"
           >
-            {{ alerta.nivel === 'critico' ? 'Crítico' : 'Bajo' }}
+            {{ alerta.nivel === 'critico' ? 'Crítico' : (alerta.nivel === 'vencimiento' ? 'Por vencer' : 'Bajo') }}
           </span>
         </div>
       </div>
