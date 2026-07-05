@@ -1,31 +1,29 @@
 <div class="login-container">
-  <div class="login-card">
-
+  <mat-card class="login-card">
+    
     <div class="logo-section">
-      <span class="logo-icon">⚕️</span>
+       <span class="logo-icon">⚕️</span>
       <h2>FARMASYSTEM</h2>
       <p>Acceso al sistema farmaceutico</p>
     </div>
 
-    <input
-      type="text"
-      placeholder="Usuario"
-      [(ngModel)]="user"
-      class="input"
-    />
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Usuario</mat-label>
+      <mat-icon matPrefix>person</mat-icon>
+      <input matInput [(ngModel)]="usuario">
+    </mat-form-field>
 
-    <input
-      type="password"
-      placeholder="Contraseña"
-      [(ngModel)]="password"
-      class="input"
-    />
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Contraseña</mat-label>
+      <mat-icon matPrefix>lock</mat-icon>
+      <input matInput type="password" [(ngModel)]="contrasena">
+    </mat-form-field>
 
-    <button class="login-btn" (click)="login()">
+    <button mat-raised-button color="primary" class="login-btn" (click)="login()">
       Ingresar
     </button>
 
-    <p *ngIf="error" class="error">{{ error }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
 
-  </div>
+  </mat-card>
 </div>

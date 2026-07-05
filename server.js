@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
@@ -38,44 +39,48 @@ pool.connect()
   .then(() => console.log("✅ Conectado a Supabase"))
   .catch(err => console.error("❌ Error conexión:", err));
 
-  
+
 // ================================================
 //           LOGIN - USUARIOS
 // ================================================
 app.post('/login', async (req, res) => {
-  const { usuario, contrasena } = req.body;
-  try {
-    const result = await pool.query(
-      `
-      SELECT identificacion, usuario, nombre, rol
-      FROM usuarios
-      WHERE usuario = $1
-        AND contrasena = crypt($2, contrasena)
-      `,
-      [usuario, contrasena]
-    );
-    if (result.rows.length === 0) {
-      return res.status(401).json({
-        message: 'Usuario o contraseña incorrectos'
-      });
-    }
-    const datosUsuario = result.rows[0];
-    return res.status(200).json({
-      message: 'Login exitoso',
-      usuario: datosUsuario.usuario,
-      nombre: datosUsuario.nombre,
-      rol: datosUsuario.rol
-    });
+  console.log('BODY:', req.body);
 
-  } catch (error) {
-    console.error('❌ Error Login:', error);
-    return res.status(500).json({
-      message: 'Error del servidor'
+  try {
+    const { usuario, contrasena } = req.body;
+
+    if (!usuario || !contrasena) {
+      return res.status(400).json({ message: 'Faltan usuario o contraseña' });
+    }
+
+    const result = await pool.query(
+      'SELECT usuario, nombre, rol, contrasena FROM usuarios WHERE usuario = $1',
+      [usuario]
+    );
+
+    console.log('ROWS:', result.rows);
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({ message: 'Usuario no encontrado' });
+    }
+
+    const user = result.rows[0];
+
+    const ok = await bcrypt.compare(contrasena, user.contrasena);
+    if (!ok) {
+      return res.status(401).json({ message: 'Contraseña incorrecta' });
+    }
+
+    return res.json({
+      usuario: user.usuario,
+      nombre: user.nombre,
+      rol: user.rol
     });
+  } catch (err) {
+    console.error('ERROR LOGIN:', err);
+    return res.status(500).json({ message: err.message });
   }
 });
-
-
 
 
 // ================================================

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
 import { HttpClient } from '@angular/common/http'
 import { Router } from '@angular/router'
-import { SupabaseService } from '../../core/services/supabase.service';
+
 import { MatButtonModule } from '@angular/material/button'
 import { MatInputModule } from '@angular/material/input'
 import { MatCardModule } from '@angular/material/card'
@@ -25,32 +25,31 @@ import { MatFormFieldModule } from '@angular/material/form-field'
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
-
 export class Login {
-  user = ''
-  password = ''
+
+  usuario = ''
+  contrasena = ''
   error = ''
 
   constructor(
-    private supabaseService: SupabaseService,
+    private http: HttpClient,
     private router: Router
   ) {}
 
-  async login() {
-    const { data, error } = await this.supabaseService.supabase
-      .from('usuarios')
-      .select('*')
-      .eq('usuario', this.user)
-      .eq('password', this.password)
-      .maybeSingle();
-    console.log('DATA:', data);
-    console.log('ERROR:', error);
-    if (!data) {
-      this.error = 'Usuario o contraseña incorrectos';
-      return;
+  login() {
+  this.http.post<any>('http://localhost:3000/login', {
+    usuario: this.usuario,
+    contrasena: this.contrasena
+  }).subscribe({
+    next: (res) => {
+      localStorage.setItem('rol', res.rol);
+      localStorage.setItem('usuario', res.usuario);
+      localStorage.setItem('nombre', res.nombre);
+      this.router.navigate(['/inicio']);
+    },
+    error: (err) => {
+      this.error = err.error?.message || 'Error de conexión';
     }
-    localStorage.setItem('rol', data.rol);
-    localStorage.setItem('usuario', data.usuario);
-    this.router.navigate(['/inicio']);
-  }
+  });
+}
 }
