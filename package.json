@@ -1,5 +1,5 @@
 {
-  "name": "sistema-inventario-presupuesto",
+  "name": "FARMASYSTEM",
   "version": "0.0.0",
   "private": true,
   "packageManager": "npm@11.6.1",
@@ -12,7 +12,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:SistemaInventarioPresupuesto": "node dist/SistemaInventarioPresupuesto/server/server.mjs"
+    "serve:ssr:FARMASYSTEM": "node dist/FARMASYSTEM/server/server.mjs"
   },
   "prettier": {
     "printWidth": 100,
